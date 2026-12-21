@@ -11,6 +11,7 @@
     <RootNamespace>ControllersOff</RootNamespace>
     <Version>1.1.0</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
