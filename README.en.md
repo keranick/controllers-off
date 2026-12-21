@@ -37,9 +37,22 @@ The diagnostic log is written to `%LOCALAPPDATA%\ControllersOff\toggle.log`.
 
 ## Building from source
 
-```
-dotnet build ControllersOff.sln
-dotnet test  ControllersOff.sln
+To build the app yourself instead of downloading the executable from Releases, you need Windows 10/11 x64, [Git](https://git-scm.com/downloads), and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (the SDK, not just the runtime). An internet connection is required to download NuGet dependencies.
+
+Open PowerShell and run:
+
+```powershell
+git clone https://github.com/keranick/contollers-off.git
+cd contollers-off
 dotnet publish src/ControllersOff/ControllersOff.csproj -p:PublishProfile=win-x64
+```
+
+The portable build is in `artifacts\portable\`. Run `ControllersOff.exe` from that folder; copy the entire folder if you move it. The build includes .NET, so the target computer does not need it installed.
+
+Optionally, build the solution and run the tests before publishing:
+
+```powershell
+dotnet build ControllersOff.sln
+dotnet test ControllersOff.sln
 ```
 

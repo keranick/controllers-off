@@ -37,10 +37,23 @@
 
 ## Сборка из исходников
 
-```
-dotnet build ControllersOff.sln
-dotnet test  ControllersOff.sln
+Чтобы собрать приложение самостоятельно, без готового файла из Releases, понадобятся Windows 10/11 x64, [Git](https://git-scm.com/downloads) и [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (именно SDK, а не только Runtime). Для загрузки зависимостей из NuGet нужен интернет.
+
+Откройте PowerShell и выполните:
+
+```powershell
+git clone https://github.com/keranick/contollers-off.git
+cd contollers-off
 dotnet publish src/ControllersOff/ControllersOff.csproj -p:PublishProfile=win-x64
+```
+
+Готовая портативная сборка находится в `artifacts\portable\`. Запустите `ControllersOff.exe` из этой папки; для переноса скопируйте всю папку. Сборка включает .NET и не требует его установки на компьютере, где будет запускаться.
+
+При желании перед публикацией можно собрать решение и запустить тесты:
+
+```powershell
+dotnet build ControllersOff.sln
+dotnet test ControllersOff.sln
 ```
 
 
