@@ -14,7 +14,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <ui:TitleBar Grid.Row="0" ShowMaximize="False" Title="{Binding [Settings], Source={x:Static loc:Loc.Instance}}" />
+        <ui:TitleBar Grid.Row="0" ShowMaximize="False" ForceShutdown="False" Title="{Binding [Settings], Source={x:Static loc:Loc.Instance}}" />
 
         <StackPanel Grid.Row="1" Margin="24,0,24,24">
         <TextBlock Text="{Binding [Theme], Source={x:Static loc:Loc.Instance}}" Margin="0,0,0,8" FontWeight="SemiBold" />

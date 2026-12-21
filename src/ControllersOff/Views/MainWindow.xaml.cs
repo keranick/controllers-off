@@ -220,7 +220,6 @@ public partial class MainWindow : Window
 
         App.ApplyTheme(_settings.Theme);
         Refresh();
-        Hide();
     }
 
     private bool RunElevated(string[] arguments)

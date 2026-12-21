@@ -5,14 +5,14 @@
         xmlns:loc="clr-namespace:ControllersOff"
         xmlns:views="clr-namespace:ControllersOff.Views"
         Title="{Binding [AppTitle], Source={x:Static loc:Loc.Instance}}"
-        Width="340" Height="520"
+        Width="380" Height="560"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         WindowStartupLocation="Manual"
         Deactivated="OnDeactivated" Activated="OnActivated" PreviewKeyDown="OnPreviewKeyDown"
         Foreground="{DynamicResource TextFillColorPrimaryBrush}">
 
-    <Border Margin="12" CornerRadius="12"
+    <Border Margin="12" CornerRadius="16"
             Background="{DynamicResource ApplicationBackgroundBrush}"
             BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
             BorderThickness="1">
@@ -20,7 +20,7 @@
             <DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.35" Color="Black" />
         </Border.Effect>
 
-        <Grid Margin="16,12,16,14">
+        <Grid Margin="20,16,20,18">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -36,7 +36,7 @@
 
                 <TextBlock Text="{Binding [AppTitle], Source={x:Static loc:Loc.Instance}}"
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                           FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                           FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
                 <ui:Button Grid.Column="1" Appearance="Transparent" Padding="6" Width="32" Height="32"
                            ToolTip="{Binding [Settings], Source={x:Static loc:Loc.Instance}}"
                            Click="OnSettingsClick">
@@ -44,25 +44,22 @@
                 </ui:Button>
             </Grid>
 
-            <TextBlock Grid.Row="1" x:Name="StatusText" Margin="0,2,0,0"
-                       FontSize="12"
+            <TextBlock Grid.Row="1" x:Name="StatusText" Margin="0,4,0,0"
+                       FontSize="12" TextWrapping="Wrap"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 
-            <Grid Grid.Row="2" Margin="0,10,0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-
-                <ui:Button Grid.Column="0" x:Name="KeepButton" Margin="0,0,4,0" Padding="8,6" FontSize="12"
+            <StackPanel Grid.Row="2" Margin="0,14,0,16">
+                <ui:Button x:Name="KeepButton" Padding="12,8" FontSize="13"
+                           HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                            Appearance="Secondary"
                            Content="{Binding [KeepKeyboardAndMouse], Source={x:Static loc:Loc.Instance}}"
                            Click="OnKeepKeyboardAndMouseClick" />
-                <ui:Button Grid.Column="1" Margin="4,0,0,0" Padding="8,6" FontSize="12"
+                <ui:Button Margin="0,6,0,0" Padding="12,8" FontSize="13"
+                           HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                            Appearance="Secondary"
                            Content="{Binding [RestoreInitialState], Source={x:Static loc:Loc.Instance}}"
                            Click="OnRestoreClick" />
-            </Grid>
+            </StackPanel>
 
             <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
@@ -76,13 +73,13 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type views:DeviceGroupView}">
                                 <StackPanel Margin="0,0,0,12">
-                                    <TextBlock Text="{Binding Title}" Margin="2,0,0,6"
-                                               FontSize="11" FontWeight="SemiBold"
+                                    <TextBlock Text="{Binding Title}" Margin="2,0,0,8"
+                                               FontSize="12" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                                     <ItemsControl ItemsSource="{Binding Devices}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate DataType="{x:Type views:DeviceRow}">
-                                                <Border Margin="0,0,0,4" Padding="10,6" CornerRadius="6"
+                                                <Border Margin="0,0,0,6" Padding="12,8" CornerRadius="8"
                                                         Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                                                         BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
                                                         BorderThickness="1">
@@ -94,9 +91,9 @@
 
                                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
                                                             <TextBlock Text="{Binding Name}"
-                                                                       FontSize="12" TextTrimming="CharacterEllipsis"
+                                                                       FontSize="12" FontWeight="Medium" TextTrimming="CharacterEllipsis"
                                                                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                                                            <TextBlock Text="{Binding Details}" Margin="0,1,0,0"
+                                                            <TextBlock Text="{Binding Details}" Margin="0,3,0,0"
                                                                        FontSize="10" TextTrimming="CharacterEllipsis"
                                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                                                         </StackPanel>
