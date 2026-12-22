@@ -31,6 +31,8 @@ public static class DisabledDeviceLog
         }
 
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllText(file, JsonSerializer.Serialize(ids));
+        var temporary = file + ".tmp";
+        File.WriteAllText(temporary, JsonSerializer.Serialize(ids));
+        File.Move(temporary, file, overwrite: true);
     }
 }

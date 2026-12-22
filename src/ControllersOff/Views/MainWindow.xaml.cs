@@ -81,13 +81,13 @@ public partial class MainWindow : Window
 
     public IReadOnlyList<string> RestoreIfNeeded()
     {
-        var disabled = _catalog.DisabledByUs();
-        if (disabled.Count == 0)
+        var disabled = DisabledDeviceLog.Load();
+        if (disabled.Length == 0)
         {
             return [];
         }
 
-        if (!RunElevated(["--toggle-all", string.Join(',', disabled), "on"]))
+        if (!RunElevated(["--enable-all"]))
         {
             return disabled;
         }
@@ -98,8 +98,6 @@ public partial class MainWindow : Window
 
     private void Refresh()
     {
-        DisabledDeviceLog.Save(_catalog.DisabledByUs());
-
         _groups.Clear();
 
         foreach (var group in _catalog.Load())
@@ -109,7 +107,7 @@ public partial class MainWindow : Window
 
         EmptyText.Visibility = _groups.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        var off = _catalog.DisabledByUs().Count;
+        var off = DisabledDeviceLog.Load().Length;
         StatusText.Text = off == 0
             ? Loc.Instance["StatusClean"]
             : Loc.Instance.Format("StatusOff", off);
@@ -173,16 +171,21 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (!RunElevated(["--toggle-all", string.Join(',', targets), "off"]))
+        var success = true;
+        foreach (var target in targets)
         {
-            ShowWarning(Loc.Instance["ElevationFailed"]);
-        }
-        else
-        {
-            foreach (var target in targets)
+            if (RunElevated(["--toggle", target, "off"]))
             {
                 _catalog.Record(target, false);
             }
+            else
+            {
+                success = false;
+            }
+        }
+        if (!success)
+        {
+            ShowWarning(Loc.Instance["ElevationFailed"]);
         }
 
         Refresh();
@@ -190,14 +193,14 @@ public partial class MainWindow : Window
 
     private void OnRestoreClick(object sender, RoutedEventArgs e)
     {
-        var disabled = _catalog.DisabledByUs();
-        if (disabled.Count == 0)
+        var disabled = DisabledDeviceLog.Load();
+        if (disabled.Length == 0)
         {
             ShowWarning(Loc.Instance["NothingToRestore"]);
             return;
         }
 
-        if (!RunElevated(["--toggle-all", string.Join(',', disabled), "on"]))
+        if (!RunElevated(["--enable-all"]))
         {
             ShowWarning(Loc.Instance["RestoreFailed"]);
         }

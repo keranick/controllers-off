@@ -105,10 +105,7 @@ public partial class App : Application
             return;
         }
 
-        if (RunDeviceCommand(["--toggle-all", string.Join(',', stranded), "on"]))
-        {
-            DisabledDeviceLog.Save([]);
-        }
+        RunDeviceCommand(["--enable-all"]);
     }
 
     private static void WatchForSecondInstance(MainWindow window)

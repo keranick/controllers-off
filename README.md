@@ -42,8 +42,8 @@
 Откройте PowerShell и выполните:
 
 ```powershell
-git clone https://github.com/keranick/contollers-off.git
-cd contollers-off
+git clone https://github.com/keranick/controllers-off.git
+cd controllers-off
 dotnet publish src/ControllersOff/ControllersOff.csproj -p:PublishProfile=win-x64
 ```
 

@@ -17,6 +17,7 @@ public sealed class DeviceCatalog
 
     public IReadOnlyList<DeviceGroup> Load()
     {
+        _devices.Clear();
         foreach (var device in _provider.Enumerate())
         {
             _devices[device.InstanceId] = device;

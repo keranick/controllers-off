@@ -97,26 +97,11 @@ public sealed class SetupApiDeviceProvider : IDeviceProvider
 
     public bool EnableAllDisabled()
     {
-        var fixedCount = 0;
         var success = true;
-        foreach (var devInst in EnumerateSwitchableNodes())
+        foreach (var id in DisabledDeviceLog.Load())
         {
-            if (!IsDisabled(devInst))
-            {
-                continue;
-            }
-
-            var id = GetDeviceId(devInst);
-            if (string.IsNullOrEmpty(id))
-            {
-                continue;
-            }
-
             success &= SwitchByInstanceId(id, true);
-            fixedCount++;
         }
-
-        Trace.Write($"enable-all disabled nodes found={fixedCount} success={success}");
         return success;
     }
 
@@ -135,6 +120,18 @@ public sealed class SetupApiDeviceProvider : IDeviceProvider
             {
                 LastError = "device '" + instanceId + "' not found";
                 return false;
+            }
+
+            // Persist intent before changing hardware so a terminated helper remains recoverable.
+            var pending = DisabledDeviceLog.Load().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (!enabled && IsDisabled(deviceInfo.DevInst))
+            {
+                return true;
+            }
+            if (!enabled)
+            {
+                pending.Add(instanceId);
+                DisabledDeviceLog.Save(pending);
             }
 
             var propChange = new SP_PROPCHANGE_PARAMS
@@ -165,6 +162,11 @@ public sealed class SetupApiDeviceProvider : IDeviceProvider
                 }
             }
 
+            if (enabled)
+            {
+                pending.Remove(instanceId);
+                DisabledDeviceLog.Save(pending);
+            }
             return true;
         }
         finally
